@@ -5,7 +5,6 @@ interface Props {
   bgColor?: string;
   txtColorDark?: string;
   bgColorDark?: string;
-  // Article-specific meta props
   articleAuthor?: string;
   articlePublishedTime?: string;
   articleDescription?: string;
@@ -25,15 +24,13 @@ const {
 
 <html lang="en">
   <head>
-    <!-- Core Meta -->
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="generator" content={Astro.generator} />
     <meta name="title" content="Édouard Urcades" />
-    <meta name="description" content="Designer, Professional" />
+    <meta name="description" content={articleDescription ?? "Designer, Professional"} />
     <title>{pageTitle}</title>
 
-    <!-- Basic Favicon and PWA/bookmark Info -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="shortcut icon" type="image/png" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/appicon.png" />
@@ -45,14 +42,12 @@ const {
       title="JSON Feed"
     />
 
-    <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://urcad.es/" />
     <meta property="og:title" content="Édouard Urcades" />
     <meta property="og:description" content="Designer, Professional" />
     <meta property="og:image" content="https://www.urcad.es/og.png" />
 
-    <!-- Twitter cards -->
     <meta name="twitter:site" content="@neogeomancer" />
     <meta property="twitter:domain" content="urcad.es" />
     <meta property="twitter:url" content="https://www.urcad.es" />
@@ -61,13 +56,10 @@ const {
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://www.urcad.es/og.png" />
 
-    <!-- Article-specific meta tags (when applicable) -->
     {articleAuthor && <meta name="author" content={articleAuthor} />}
     {articleAuthor && <meta property="article:author" content={articleAuthor} />}
     {articlePublishedTime && <meta property="article:published_time" content={articlePublishedTime} />}
-    {articleDescription && <meta name="description" content={articleDescription} />}
 
-    <!-- Special case blog post styling -->
     <style
       is:global
       define:vars={{ txtColor, bgColor, txtColorDark, bgColorDark }}

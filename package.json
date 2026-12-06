@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "astro check && astro build",
+    "build": "astro check && astro build && npm run check:dist",
+    "check:dist": "node scripts/check-dist.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "publish:stream": "node scripts/publish-stream.mjs",
