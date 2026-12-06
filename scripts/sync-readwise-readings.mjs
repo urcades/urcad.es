@@ -4,6 +4,7 @@ import crypto from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { isDeepStrictEqual } from "node:util";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const defaultOutputPath = path.join(repoRoot, "src/data/readings.json");
@@ -170,8 +171,13 @@ function transformReadwiseRecords(records, existingLibrary = { books: [] }, now 
     }))
     .sort((a, b) => a.title.localeCompare(b.title, "en"));
 
+  const hasExistingTimestamp =
+    typeof existingLibrary.exported_at === "string" &&
+    existingLibrary.exported_at.length > 0;
+  const unchanged = hasExistingTimestamp && isDeepStrictEqual(books, existingBooks);
+
   return {
-    exported_at: now.toISOString(),
+    exported_at: unchanged ? existingLibrary.exported_at : now.toISOString(),
     books,
   };
 }
@@ -403,10 +409,16 @@ async function main() {
   const existingLibrary = await readExistingLibrary(args.outputPath);
   const records = await fetchReadwiseExport(token);
   const library = validateLibrary(transformReadwiseRecords(records, existingLibrary));
-  const summary = summarize(library, records.length);
+  const changed = !isDeepStrictEqual(library, existingLibrary);
+  const summary = { ...summarize(library, records.length), changed };
 
   if (args.dryRun) {
     console.log(JSON.stringify({ dry_run: true, ...summary }, null, 2));
+    return;
+  }
+
+  if (!changed) {
+    console.log(JSON.stringify({ output: args.outputPath, ...summary }, null, 2));
     return;
   }
 
