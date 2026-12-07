@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.urcad.es/sitemap.xml
+Sitemap: https://www.urcad.es/sitemap-index.xml
