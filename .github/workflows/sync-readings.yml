@@ -39,6 +39,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Test readings sync
+        run: npm run test:readings
+
       - name: Sync readings
         run: npm run sync:readings
 
