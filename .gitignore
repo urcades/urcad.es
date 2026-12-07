@@ -18,8 +18,10 @@ pnpm-debug.log*
 .env.production
 .dev.vars
 
-# macOS-specific files
+# macOS/Windows metadata
 .DS_Store
+Thumbs.db
 
-# jetbrains setting folder
+# local editor/agent state
+.cursor/hooks/state/
 .idea/
