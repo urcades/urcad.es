@@ -166,3 +166,35 @@ test("uses deterministic IDs for new Readwise records", () => {
   assert.equal(first.books[0].highlights[0].id, "readwise-200");
   assert.deepEqual(first, second);
 });
+
+test("preserves exported_at when synced books and highlights are unchanged", () => {
+  const later = new Date("2026-06-03T18:00:00.000Z");
+  const first = transformReadwiseRecords([makeRecord()], { books: [] }, now);
+  const second = transformReadwiseRecords([makeRecord()], first, later);
+
+  assert.equal(second.exported_at, first.exported_at);
+  assert.deepEqual(second, first);
+});
+
+test("updates exported_at when highlights change", () => {
+  const later = new Date("2026-06-03T18:00:00.000Z");
+  const first = transformReadwiseRecords([makeRecord()], { books: [] }, now);
+  const updatedRecord = makeRecord({
+    highlights: [
+      ...makeRecord().highlights,
+      {
+        id: 201,
+        text: "A newly added highlight.",
+        note: "",
+        location: 99,
+        location_type: "location",
+        highlighted_at: "2026-06-03T15:00:00Z",
+        is_deleted: false,
+      },
+    ],
+  });
+  const second = transformReadwiseRecords([updatedRecord], first, later);
+
+  assert.equal(second.exported_at, later.toISOString());
+  assert.equal(second.books[0].highlights.length, 2);
+});
